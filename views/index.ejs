@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom Url Shortner</title>
+    <link rel="stylesheet" href="output.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=all"
+    />
+  </head>
+  <body>
+    <div class="mx-3 my-5">
+      <h1 class="text-neutral-800 text-3xl font-sans">Shorten Url</h1>
+
+      <div class="w-1/2">
+        <form
+          action="/api/short"
+          method="POST"
+          class="grid grid-cols-5 gap-2 items-center"
+        >
+          <input
+            placeholder="Enter the url"
+            type="text"
+            name="url"
+            class="border border-neutral-950 my-3 py-3 px-2 text-sm rounded-sm col-span-4"
+            class="border border-neutral-950 my-3 py-3 px-2 text-sm rounded-sm col-span-4"
+          />
+          <button
+            type="submit"
+            class="px-3 py-[10px] border border-blue-900 font-sans rounded-sm uppercase flex gap-3 cursor-pointer bg-blue-600 text-white font-bold transition-all hover:scale-105 active:scale-95"
+          >
+            <span> Add </span>
+
+            <span class="material-symbols-outlined"> add </span>
+          </button>
+        </form>
+
+        <div>
+          <ul id="target">
+            <% list.forEach((element , index) => { %>
+            <li
+              class="px-3 py-2 font-bold rounded-md flex items-center justify-between"
+            >
+              <span><%= index + 1%></span>
+              <span
+                ><a href="<%= element.url %>"
+                  ><%= element.shortenUrl %></a
+                ></span
+              >
+
+              <button
+                class="copy px-1 py-1 border border-neutral-900 font-sans rounded-sm uppercase flex gap-3 cursor-pointer"
+              >
+                <span class="material-symbols-outlined z-[-1]">
+                  content_copy
+                </span>
+              </button>
+            </li>
+            <% }); %>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const targetElement = document.getElementById("target");
+
+      targetElement.addEventListener("click", (e) => {
+        if (Array.from(e.target.classList).includes("copy")) {
+          const prevNode = e.target.previousElementSibling;
+
+          console.log(prevNode.firstElementChild.innerText);
+
+          navigator.clipboard.writeText(prevNode.firstElementChild.innerText);
+
+          alert("Copied Successfully");
+        }
+      });
+    </script>
+  </body>
+</html>

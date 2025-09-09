@@ -1,0 +1,23 @@
+{
+  "name": "urlshortnar",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "tarun didwaniya",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.13",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "mongoose": "^8.18.1",
+    "nanoid": "^5.1.5",
+    "tailwindcss": "^4.1.13"
+  }
+}
